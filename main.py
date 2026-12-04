@@ -45,7 +45,49 @@ def validate_entry(text):
     return None
 
 
+def run_self_test():
+    """Exercise validate_entry against five cases.
+
+    Each case must behave as expected: the real entry is accepted,
+    and the four malformed entries are rejected. Prints one
+    PASS/FAIL line per case and returns 0 only when all five
+    behave correctly. Stdlib only, deterministic, no network,
+    no files written.
+    """
+    cases = [
+        ("real entry (274 chars, single line)", ENTRY, True),
+        ("281-char entry (over the 280 limit)", "x" * 281, False),
+        ("multiline entry", "first line\nsecond line", False),
+        ("trailing-newline entry", ENTRY + "\n", False),
+        ("empty entry", "", False),
+    ]
+    results = []
+    for name, text, should_pass in cases:
+        reason = ""
+        try:
+            validate_entry(text)
+            accepted = True
+        except SystemExit as exc:
+            accepted = False
+            reason = str(exc)
+        if accepted == should_pass:
+            print(f"PASS: {name}")
+            results.append(True)
+        else:
+            if accepted:
+                detail = "accepted but should have been rejected"
+            else:
+                detail = f"rejected but should have been accepted ({reason})"
+            print(f"FAIL: {name} ({detail})")
+            results.append(False)
+    passed = sum(results)
+    print(f"self-test: {passed}/5 cases behaved correctly")
+    return 0 if passed == 5 else 1
+
+
 def main(argv):
+    if len(argv) > 1 and argv[1] == "--self-test":
+        return run_self_test()
     out = Path(argv[1]) if len(argv) > 1 else Path("/output/entry.txt")
     validate_entry(ENTRY)
     out.parent.mkdir(parents=True, exist_ok=True)
