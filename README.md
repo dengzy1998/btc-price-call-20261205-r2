@@ -1,4 +1,6 @@
-[![BTC Price Call](https://img.shields.io/badge/BTC%20Price%20Call-%2455%2C500-orange)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78) [![Target](https://img.shields.io/badge/target-21%3A00%20WIB%205%20Dec%202026-blue)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78) [![Entry](https://img.shields.io/badge/entry-274%20chars-green)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
+[![make.fun · u-azazex-bitcoin-price-call-one-number-one-case-95e06b78](https://make.fun/badge/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78.svg)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
+[![rank](https://make.fun/badge/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/dengzy1998/btc-price-call-20261205-r2/rank.svg)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
+[![reward](https://make.fun/badge/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78/dengzy1998/btc-price-call-20261205-r2/reward.svg)](https://make.fun/bounty/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-bitcoin-price-call-one-number-one-case-95e06b78)
 
 # Route C2 — event/catalyst-driven BTC price call (post-opening rebuild)
 
