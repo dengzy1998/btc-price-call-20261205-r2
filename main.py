@@ -20,12 +20,40 @@ ENTRY = (
 )
 
 
+def validate_entry(text):
+    """Enforce the exact constraints the judge scores.
+
+    Returns None when the entry is valid; otherwise raises
+    SystemExit(2) naming the violated constraint so a bad entry
+    can never be written silently.
+    """
+    violations = []
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        violations.append(f"not valid UTF-8 ({exc})")
+    if len(text) > 280:
+        violations.append(f"length {len(text)} chars exceeds 280")
+    if len(text) == 0:
+        violations.append("entry is empty")
+    if "\n" in text or "\r" in text:
+        violations.append("entry is not a single line (contains newline)")
+    if text.endswith("\n"):
+        violations.append("entry has a trailing newline")
+    if violations:
+        raise SystemExit("entry validation failed: " + "; ".join(violations))
+    return None
+
+
 def main(argv):
     out = Path(argv[1]) if len(argv) > 1 else Path("/output/entry.txt")
-    assert 1 <= len(ENTRY) <= 280, f"entry length {len(ENTRY)} out of range"
+    validate_entry(ENTRY)
     out.parent.mkdir(parents=True, exist_ok=True)
     # No trailing newline: the file is exactly the entry text.
     out.write_text(ENTRY, encoding="utf-8")
+    # Re-read the bytes just written and validate them too, so a
+    # filesystem/encoding surprise cannot ship a bad entry either.
+    validate_entry(out.read_text(encoding="utf-8"))
     print(f"wrote {len(ENTRY)} chars to {out}")
     return 0
 
